@@ -1,0 +1,33 @@
+﻿ @model List<MMDocumentTracking.Models.Document>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Documents - " + ViewBag.Status;
+}
+
+<h2>Documents - @ViewBag.Status</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+
+            <th>@Localizer["DocumentTopic"]</th>
+            <th>@Localizer["TransactionNumber"]</th>
+            <th>@Localizer["TransferDate"]</th>
+            <th>@Localizer["ReplyDate"]</th>
+            <th>@Localizer["Status"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr>
+                <td>@doc.DocumentTopic</td>
+                <td>@doc.TransactionNumber</td>
+                <td>@doc.TransferDate.ToShortDateString()</td>
+                <td>@doc. ReplyDate.ToShortDateString()</td>
+                <td>@doc.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

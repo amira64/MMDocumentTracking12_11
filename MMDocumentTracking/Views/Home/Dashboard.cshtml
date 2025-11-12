@@ -1,0 +1,287 @@
+﻿@model MMDocumentTracking.Models.DashboardViewModel
+@{
+    ViewBag.Title = "لوحة التحكم الديناميكية";
+    Layout = "_Layout";
+}
+
+<h2 style="text-align:center; margin-bottom:20px;">لوحة التحكم - نظرة عامة على المستندات</h2>
+
+<!-- زر تصدير PDF -->
+<div style="margin-bottom:10px; text-align:left;">
+    <form id="pdfForm" method="post" asp-action="ExportPdfWithChart">
+        <input type="hidden" name="ChartImageBase64" id="pdfChartImage" value="" />
+        <button type="submit" style="padding:10px 20px; font-size:16px;">تصدير PDF</button>
+    </form>
+</div>
+
+<div style="text-align:center; margin-bottom:15px;">
+    <button class="period-btn" data-period="today">اليوم</button>
+    <button class="period-btn" data-period="week">الأسبوع</button>
+    <button class="period-btn" data-period="quarter">الربع سنوي</button>
+    <button class="period-btn" data-period="halfyear">النصف سنوي</button>
+</div>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <label>من تاريخ: </label>
+    <input type="date" id="fromDate" />
+
+    <label>إلى تاريخ: </label>
+    <input type="date" id="toDate" />
+</div>
+
+<!-- مؤشرات الحالة -->
+<div id="statusCards" style="display:flex; justify-content:center; gap:20px; margin-bottom:30px;">
+    <div style="text-align:center; border:1px solid #ccc; padding:10px; border-radius:8px;">
+        <h3>مكتملة</h3>
+        <p id="completedDocs" style="font-size:24px; color:green;">@Model.CompletedDocuments</p>
+    </div>
+    <div style="text-align:center; border:1px solid #ccc; padding:10px; border-radius:8px;">
+        <h3>منتهية</h3>
+        <p id="cancelledDocs" style="font-size:24px; color:red;">@Model.CancelledDocuments</p>
+    </div>
+    <div style="text-align:center; border:1px solid #ccc; padding:10px; border-radius:8px;">
+        <h3>قيد الإنتظار</h3>
+        <p id="waitingDocs" style="font-size:24px; color:orange;">@Model.WaitingDocuments</p>
+    </div>
+    <div style="text-align:center; border:1px solid #ccc; padding:10px; border-radius:8px;">
+        <h3>قيد الإجراء</h3>
+        <p id="underProcessingDocs" style="font-size:24px; color:blue;">@Model.UnderProcessingDocuments</p>
+    </div>
+</div>
+
+<!-- فلاتر -->
+<div style="text-align:center; margin-bottom:30px;">
+    <select id="statusFilter">
+        <option value="">اختر الحالة</option>
+        @foreach (var status in ViewBag.StatusOptions as List<string>)
+        {
+            <option value="@status">@status</option>
+        }
+    </select>
+
+    <select id="ministryFilter">
+        <option value="">اختر الوزارة / الشركة</option>
+        @foreach (var ministry in ViewBag.Ministries as List<string>)
+        {
+            <option value="@ministry">@ministry</option>
+        }
+    </select>
+
+    <select id="classificationFilter">
+        <option value="">اختر التصنيف</option>
+        @foreach (var cls in ViewBag.Classifications as List<string>)
+        {
+            <option value="@cls">@cls</option>
+        }
+    </select>
+
+    <select id="importanceFilter">
+        <option value="">اختر نوع الأهمية</option>
+        @foreach (var imp in ViewBag.ImportanceClasses as List<string>)
+        {
+            <option value="@imp">@imp</option>
+        }
+    </select>
+
+    <button id="applyFilters" style="padding:5px 10px;">تطبيق الفلاتر</button>
+</div>
+
+<!-- اختيار نوع الشارت -->
+<div style="text-align:center; margin-bottom:10px;">
+    <label for="chartTypeSelect">نوع الشارت: </label>
+    <select id="chartTypeSelect">
+        <option value="bar" selected>Bar</option>
+        <option value="line">Line</option>
+        <option value="pie">Pie</option>
+        <option value="doughnut">Doughnut</option>
+    </select>
+</div>
+
+<!-- الرسم البياني -->
+<div style="text-align:center; margin-bottom:30px; width: 600px; height: 400px; margin-left:auto; margin-right:auto;">
+    <canvas id="statusChart"></canvas>
+</div>
+
+<!-- الجدول -->
+<div id="tableContainer">
+    @if (Model.ServiceDirectoratesCounts != null && Model.ServiceDirectoratesCounts.Any())
+    {
+        <h3 style="text-align:center; margin-bottom:15px;">تفاصيل الوثائق حسب المديريات / الدوائر</h3>
+        <table border="1" cellspacing="0" cellpadding="5" style="width:80%; margin:auto; text-align:center; border-collapse:collapse;">
+            <thead style="background-color:#f2f2f2;">
+                <tr>
+                    <th>المديرية / الإدارة</th>
+                    <th>إجمالي الوثائق</th>
+                    <th>مكتملة</th>
+                    <th>منتهي</th>
+                    <th>قيد الإنتظار</th>
+                    <th>قيد الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Labels.Count; i++)
+                {
+                    var lbl = Model.Labels[i];
+                    <tr>
+                        <td>@lbl</td>
+                        <td>@Model.ServiceDirectoratesCounts[lbl]</td>
+                        <td>@Model.CompletedCounts[i]</td>
+                        <td>@Model.CancelledCounts[i]</td>
+                        <td>@Model.WaitingCounts[i]</td>
+                        <td>@Model.UnderProcessingCounts[i]</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p style="text-align:center; margin-top:20px;">لا توجد بيانات لعرضها</p>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        let dynamicChart;
+
+        function renderChart({ canvasId = 'statusChart', type = 'bar', labels = [], dataSets = [] }) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            if (dynamicChart) dynamicChart.destroy();
+
+            dynamicChart = new Chart(ctx, {
+                type: type,
+                data: { labels: labels, datasets: dataSets },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: true } },
+                    scales: { x: { stacked: false }, y: { beginAtZero: true, stacked: false } }
+                }
+            });
+        }
+
+        function getInstitutionData() {
+            const labels = [], completed = [], cancelled = [], waiting = [], underProcessing = [];
+            $('#tableContainer tbody tr').each(function () {
+                const tds = $(this).find('td');
+                labels.push(tds.eq(0).text());
+                completed.push(parseInt(tds.eq(2).text()) || 0);
+                cancelled.push(parseInt(tds.eq(3).text()) || 0);
+                waiting.push(parseInt(tds.eq(4).text()) || 0);
+                underProcessing.push(parseInt(tds.eq(5).text()) || 0);
+            });
+            return { labels, completed, cancelled, waiting, underProcessing };
+        }
+
+        function setPeriodDates(period) {
+            const today = new Date();
+            let fromDate, toDate;
+            switch (period) {
+                case 'today': fromDate = toDate = today; break;
+                case 'week': fromDate = new Date(today); fromDate.setDate(today.getDate() - today.getDay()); toDate = new Date(); break;
+                case 'quarter': const currentQuarter = Math.floor(today.getMonth() / 3); fromDate = new Date(today.getFullYear(), currentQuarter * 3, 1); toDate = new Date(); break;
+                case 'halfyear': const half = today.getMonth() < 6 ? 0 : 6; fromDate = new Date(today.getFullYear(), half, 1); toDate = new Date(); break;
+            }
+            const formatDate = d => d.toISOString().split('T')[0];
+            $('#fromDate').val(formatDate(fromDate));
+            $('#toDate').val(formatDate(toDate));
+            $('#applyFilters').click();
+        }
+
+        $('.period-btn').click(function () { setPeriodDates($(this).data('period')); });
+
+        $(document).ready(function () {
+            const data = getInstitutionData();
+            if (data.labels.length > 0) {
+                renderChart({
+                    canvasId: 'statusChart',
+                    type: $('#chartTypeSelect').val(),
+                    labels: data.labels,
+                    dataSets: [
+                        { label: 'مكتملة', data: data.completed, backgroundColor: 'green' },
+                        { label: 'منتهية', data: data.cancelled, backgroundColor: 'red' },
+                        { label: 'قيد الإنتظار', data: data.waiting, backgroundColor: 'orange' },
+                        { label: 'قيد الإجراء', data: data.underProcessing, backgroundColor: 'blue' }
+                    ]
+                });
+            }
+        });
+
+        $('#chartTypeSelect').change(function () {
+            const data = getInstitutionData();
+            if (data.labels.length > 0) {
+                renderChart({
+                    canvasId: 'statusChart',
+                    type: $(this).val(),
+                    labels: data.labels,
+                    dataSets: [
+                        { label: 'مكتملة', data: data.completed, backgroundColor: 'green' },
+                        { label: 'منتهية', data: data.cancelled, backgroundColor: 'red' },
+                        { label: 'قيد الإنتظار', data: data.waiting, backgroundColor: 'orange' },
+                        { label: 'قيد الإجراء', data: data.underProcessing, backgroundColor: 'blue' }
+                    ]
+                });
+            }
+        });
+
+        $('#applyFilters').click(function () {
+            var status = $('#statusFilter').val();
+            var ministry = $('#ministryFilter').val();
+            var classification = $('#classificationFilter').val();
+            var importance = $('#importanceFilter').val();
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+
+            $.ajax({
+                url: '@Url.Action("Dashboard")',
+                type: 'GET',
+                data: {
+                    status: status,
+                    ministryOrCompany: ministry,
+                    classification: classification,
+                    ImportanceClassification: importance,
+                    fromDate: fromDate,
+                    toDate: toDate,
+                    GroupFilter: 'المديريات الخدمية'
+                },
+                success: function (response) {
+                    var temp = $('<div>').html(response);
+
+                    // تحديث الكروت
+                    $('#statusCards').html(temp.find('#statusCards').html());
+
+                    // تحديث الجدول
+                    $('#tableContainer').html(temp.find('#tableContainer').html());
+
+                    // تحديث الشارت
+                    const data = getInstitutionData();
+                    if (data.labels.length > 0) {
+                        renderChart({
+                            canvasId: 'statusChart',
+                            type: $('#chartTypeSelect').val(),
+                            labels: data.labels,
+                            dataSets: [
+                                { label: 'مكتملة', data: data.completed, backgroundColor: 'green' },
+                                { label: 'منتهية', data: data.cancelled, backgroundColor: 'red' },
+                                { label: 'قيد الإنتظار', data: data.waiting, backgroundColor: 'orange' },
+                                { label: 'قيد الإجراء', data: data.underProcessing, backgroundColor: 'blue' }
+                            ]
+                        });
+                    }
+                }
+            });
+        });
+
+        // تصدير PDF
+        $('#pdfForm').submit(function (e) {
+            if (dynamicChart) {
+                $('#pdfChartImage').val(dynamicChart.toBase64Image());
+            } else {
+                alert('الشارت غير جاهز للطباعة!');
+                e.preventDefault();
+            }
+        });
+    </script>
+}

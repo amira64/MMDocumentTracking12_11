@@ -1,0 +1,125 @@
+﻿
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewBag.Title = Localizer["Register"];
+}
+
+<style>
+    body {
+        background-color: #e3f2fd;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #0d47a1;
+        padding: 0px;
+    }
+
+    h2 {
+        color: #1565c0;
+        margin-bottom: 30px;
+    }
+
+    form {
+        max-width: 400px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 20px;
+        border: 2px solid #64b5f6;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+    }
+
+        input:focus, select:focus {
+            border-color: #1976d2;
+            outline: none;
+            background-color: #e3f2fd;
+        }
+
+    button {
+        background: linear-gradient(90deg, #1976d2, #1565c0);
+        color: white;
+        border: none;
+        padding: 12px 0;
+        width: 100%;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        button:hover {
+            background: linear-gradient(90deg, #1565c0, #0d47a1);
+        }
+
+    p {
+        font-weight: 600;
+    }
+</style>
+
+<h2>@Localizer["Register new user"]</h2>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:green;">@ViewBag.Message</p>
+}
+
+<form method="post" action="/Account/Register">
+    <div>
+        <label>@Localizer["Username"]:</label>
+        <input type="text" name="Username" required />
+    </div>
+
+    <div>
+        <label>@Localizer["Email"]:</label>
+        <input type="email" name="Email" required />
+    </div>
+
+    <div>
+        <label>@Localizer["Password"]:</label>
+        <input type="password" name="Password" required />
+    </div>
+
+    <div>
+        <label>@Localizer["Confirm Password"]:</label>
+        <input type="password" name="ConfirmPassword" required />
+    </div>
+
+    <div>
+        <label>@Localizer["Institution"]:</label>
+        <select name="Institution" required>
+            <option value="">-- @Localizer["Select Institution"] --</option>
+            <option value="بلدية مسقط">بلدية مسقط</option>
+            <option value="بلدية السيب">بلدية السيب</option>
+            <option value="بلدية مطرح">بلدية مطرح</option>
+            <option value="بلدية العامرات">بلدية العامرات</option>
+            <option value="بلدية بوشر">بلدية بوشر</option>
+        </select>
+    </div>
+
+    <div>
+        <label>@Localizer["Department"]:</label>
+        <select name="Department" required>
+            <option value="">-- @Localizer["Select Department"] --</option>
+            <option value="دائرة تقنية المعلومات">دائرة تقنية المعلومات</option>
+            <option value="دائرة نظم المعلومات">دائرة نظم المعلومات</option>
+            <option value="دائرة الوثائق">دائرة الوثائق</option>
+            <option value="الموارد البشرية">الموارد البشرية</option>
+        </select>
+    </div>
+
+    <button type="submit">@Localizer["Submit"]</button>
+</form>

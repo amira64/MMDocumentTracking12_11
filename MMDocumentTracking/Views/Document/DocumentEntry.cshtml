@@ -1,0 +1,203 @@
+﻿@model MMDocumentTracking.Models.CreateDocumentViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = @Localizer["DocumentEntry_Title"];
+}
+
+<h2 class="mb-4" style="color:#4B1c71;">@Localizer["DocumentEntry"]</h2>
+
+<form asp-action="DocumentEntry" method="post" class="p-4 border rounded" style="background:  #e3f2fd ;">
+    <!-- لون خلفية أزرق فاتح -->
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success mb-3">
+            @ViewBag.SuccessMessage
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">@Localizer["DocumentEntry_TransactionNumber"]</label>
+        <input asp-for="Document.TransactionNumber" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">@Localizer["DocumentTopic"]</label>
+        <input asp-for="Document.DocumentTopic" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">@Localizer["Classification"]</label>
+        <select asp-for="Document.Classification" asp-items="Model.Classification" class="form-control" style="background:#cce0ff; border:2px solid #003366;" required>
+            <option value="">@Localizer["SelectClassification"]</option>
+        </select>
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">
+            @Localizer["ImportanceClassification"]
+        </label> 
+        <select asp-for="Document.ImportanceClassification" asp-items="Model.ImportanceClassification" class="form-control" style="background:#cce0ff; border:2px solid #003366;" required>
+            <option value="">@Localizer["SelectImportanceClassification"]</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">@Localizer["DocumentEntry_Status"]</label>
+        <select asp-for="Document.Status" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" required>
+            <option value="">@Localizer["SelectStatus"]</option>
+            <option value="مكتمل">@Localizer["Status_Completed"]</option>
+            <option value="قيد الإجراء">@Localizer["Status_UnderProssing"]</option>
+            @*           <option value="للمتابعة">@Localizer["Status_Waiting"]</option> *@
+            <option value=" منتهي">@Localizer["Status_Cancelled"]</option>
+            <option value=" توجيهات">@Localizer["Inastraction"]</option>
+        </select>
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">
+            @Localizer["DocumentEntry_Instraction"]
+        </label>
+        <select asp-for="Document.Instraction" asp-items="Model.Instractions" class="form-control" style="background:#cce0ff; border:2px solid #003366;" required>
+            <option value="">@Localizer["اختر التوجيه"]</option>
+        </select>
+    </div>
+
+
+
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold" style="color: #4B1c71;">@Localizer["FromMinistryOrCompanyOrDepartment"]</label>
+        <select asp-for="Document.FromMinistryOrCompany" class="form-control" style="background:#cce0ff; border: 2px solid #003366;">
+            <option value="">اختر المؤسسة</option>
+            @foreach (var ministry in Model.AllMinistries)
+            {
+                <option value="@ministry.Name">@ministry.Name</option>
+            }
+        </select>
+
+    </div>
+
+
+
+    <div class="mb-3">
+        
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color: #4B1c71;">
+                @Localizer["ToMinistryOrCompanyOrDepartment"]
+            </label>
+
+            <div class="dropdown" style="border: 2px solid; background:#cce0ff; border-radius: 4px;">
+                <button class="btn btn-light dropdown-toggle w-100 text-start" type="button" id="ministryDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background:#cce0ff; border:none; color:#003366;">
+                    اختر المؤسسة
+                </button>
+                <ul class="dropdown-menu p-2" aria-labelledby="ministryDropdown" style="max-height: 200px; overflow-y: auto; width: 100%;">
+                    @foreach (var ministry in Model.AllMinistries)
+                    {
+                        <li class="form-check">
+                            <input type="checkbox" class="form-check-input"
+                                   name="SelectedMinistryIds"
+                                   value="@ministry.Id"
+                                   id="ministry_@ministry.Id" />
+                            <label class="form-check-label" for="ministry_@ministry.Id">@ministry.Name</label>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <small class="text-muted">@Localizer["You can select multiple ministries."]</small>
+        </div>
+
+
+
+
+    @* <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["ToMinistryOrCompanyOrDepartment"]</label>
+    <select asp-for="Document.ToMinistryOrCompany" class="form-control" style="background:#cce0ff; border: 2px solid #003366;">
+    <option value="">اختر المؤسسة</option>
+    @if (ViewBag.Ministries != null)
+    {
+    foreach (var ministry in ViewBag.Ministries)
+    {
+    <option value="@ministry.Name">@ministry.Name</option>
+    }
+    }
+    </select>
+    </div> *@
+
+
+
+
+
+
+    @* <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["FromPersonFromMinistryOrCompany"]</label>
+    <input asp-for="FromPersonFromMinistryOrCompany" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" required />
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["ToPersonFromMinistryOrCompany"]</label>
+    <input asp-for="ToPersonFromMinistryOrCompany" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" />
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["TransferredToPerson"]</label>
+    <input asp-for="TransferredToPerson" class="form-control" style="background:#cce0ff; border: 2px solid #003366;" />
+    </div>
+    *@
+
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color: #4B1c71;">
+                @Localizer["DocumentEntry_TransferDate"]
+            </label>
+            <input asp-for="Document.TransferDate"
+                   type="date"
+                   class="form-control"
+                   style="background:#cce0ff; border: 2px solid #4B1c71;"
+                   value="@Model.Document.TransferDate.ToString("yyyy-MM-dd")"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color: #4B1c71;">
+                @Localizer["DocumentEntry_ReplyDate"]
+            </label>
+            <input asp-for="Document.ReplyDate"
+                   type="date"
+                   class="form-control"
+                   style="background:#cce0ff; border: 2px solid #4B1c71;"
+                   value="@Model.Document.ReplyDate.ToString("yyyy-MM-dd")"
+                   required />
+        </div>
+
+
+
+
+    @* <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["DocumentEntry_Notes"]</label>
+    <textarea asp-for="Comments" class="form-control" style="background:#cce0ff; border: 2px solid #003366;"></textarea>
+    </div> *@
+
+    <!-- Note field -->
+    <div class="mb-3">
+            <label class="form-label fw-semibold" style="color: #4B1c71;">
+            @Localizer["DocumentEntry_Notes"]
+        </label>
+        <textarea asp-for="Comments.Notes" class="form-control"
+                      style="background:#cce0ff; border: 2px solid#4B1c71;"></textarea>
+        <span asp-validation-for="Comments.Notes" class="text-danger"></span>
+    </div>
+
+    @* <div class="mb-3">
+    <label class="form-label fw-semibold" style="color: #003366;">@Localizer["DocumentEntry_EntityNotes"]</label>
+    <textarea asp-for="EntityNotes" class="form-control" style="background:#cce0ff; border: 2px solid #003366;"></textarea>
+    </div> *@
+
+        <button type="submit" class="btn" style="background-color: #4B1c71; color: white;">
+        @Localizer["Save"]
+    </button>
+
+</form>

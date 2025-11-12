@@ -1,0 +1,16 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Localizer["Home Page"];
+}
+
+<div class="text-center">
+    <h1 class="display-4">@Localizer["Welcome to MM Document Tracking System"]</h1>
+    
+   @*  <img src="https://th.bing.com/th/id/R.69e04794b30c06f6e2ecb116e9c20e49?rik=EMfKqAgQGsdamw&pid=ImgRaw&r=0" 
+         alt="Document Tracking" 
+         class="img-fluid mt-3" 
+         style="max-width:450px; border-radius:12px;" /> *@
+</div>

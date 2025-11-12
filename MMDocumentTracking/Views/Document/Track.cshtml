@@ -1,0 +1,281 @@
+﻿@model List<MMDocumentTracking.Models.Document>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = @Localizer["Document Tracking"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<form method="get" asp-action="Track" asp-controller="Document" class="mb-3">
+    <div class="row">
+
+        <!-- Transaction Number -->
+        <div class="col">
+            <label>@Localizer["Transaction Number"]</label>
+            <input type="text" name="transactionNumber" class="form-control" value="@Context.Request.Query["transactionNumber"]" />
+        </div>
+
+        <!-- Status -->
+        <div class="col">
+            <label>@Localizer["Status"]</label>
+            @{
+                var status = Context.Request.Query["status"].ToString();
+                var statusOptions = new List<string> { "منتهي", "للمتابعة", "قيد الإجراء", "توجيهات" };
+            }
+            <select name="status" class="form-control">
+                <option value="">-- @Localizer["اختر الحاله"] --</option>
+                @foreach (var s in statusOptions)
+                {
+                    <option value="@s" selected="@(status == s)">@Localizer[s]</option>
+                }
+            </select>
+        </div>
+
+        <!-- Ministry / Company -->
+        <div class="col">
+            <label>@Localizer["Ministry / Company"]</label>
+            <select name="ministryOrCompany" class="form-control">
+                <option value="">-- @Localizer["Select Ministry / Company"] --</option>
+                @foreach (var m in (ViewBag.Ministries as List<string> ?? new List<string>()))
+                {
+                    <option value="@m" selected="@(Context.Request.Query["ministryOrCompany"] == m)">
+                        @m
+                    </option>
+                }
+            </select>
+        </div>
+
+
+        <!-- Classification -->
+        <div class="col">
+            <label>@Localizer["Classification"]</label>
+            <select name="classification" class="form-control" style="background:#cce0ff; border:2px solid #003366;">
+                <option value="">-- @Localizer["اختر التصنيف"] --</option>
+                @foreach (var c in (ViewBag.Classifications as List<string> ?? new List<string>()))
+                {
+                    <option value="@c" selected="@(Context.Request.Query["classification"] == c)">
+                        @Localizer[c]
+                    </option>
+                }
+            </select>
+        </div>
+
+
+        <!-- Instraction -->
+        <div class="col">
+            <label>@Localizer["Instraction"]</label>
+            <select name="instraction" class="form-control">
+                <option value="">-- @Localizer["SelectInstraction"] --</option>
+                @foreach (var i in (ViewBag.Instractions as List<string> ?? new List<string>()))
+                {
+                    <option value="@i" selected="@(Context.Request.Query["instraction"] == i)">
+                        @Localizer[ i]
+                    </option>
+                }
+            </select>
+        </div>
+
+
+        <!-- Importance Classification -->
+        <div class="col">
+            <label>@Localizer["Importance Classification"]</label>
+            <select name="ImportanceClassification" class="form-control">
+                <option value="">-- @Localizer["Select"] --</option>
+                @foreach (var ic in (ViewBag.ImportanceClassifications as List<string> ?? new List<string>()))
+                {
+                    <option value="@ic" selected="@(Context.Request.Query["ImportanceClassification"] == ic)">
+                        @ic
+                    </option>
+                }
+            </select>
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="col d-flex flex-column align-items-start">
+            <button type="submit" class="btn btn-sm mb-2"
+                    style="background-color: #003366; border: 1px solid #003366; color: white; width: 150px; height:35px;">
+                <i class="bi bi-search"></i> @Localizer["Search"]
+            </button>
+
+            <a class="btn btn-sm"
+               style="background-color: #003366; border: 1px solid #003366; color: white; width: 150px; height:35px;"
+               asp-action="ExportToPdf"
+               asp-route-transactionNumber="@Context.Request.Query["transactionNumber"]"
+               asp-route-status="@Context.Request.Query["status"]"
+               asp-route-classification="@Context.Request.Query["classification"]"
+               asp-route-ministryOrCompany="@Context.Request.Query["ministryOrCompany"]"
+               asp-route-ImportanceClassification="@Context.Request.Query["ImportanceClassification"]"
+               asp-route-instaction="@Context.Request.Query["instraction"]">
+                <i class="bi bi-file-earmark-pdf"></i> @Localizer["Download PDF"]
+            </a>
+        </div>
+
+    </div>
+</form>
+
+<!-- Document count -->
+<div class="mb-3">
+    <strong>@Localizer["Total Documents"]:</strong> @ViewBag.TotalDocuments
+</div>
+<!-- Document Table -->
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>@Localizer["Transaction Number"]</th>
+            <th>@Localizer["Document Topic"]</th>
+            <th>@Localizer["Classification"]</th>
+            <th>@Localizer["ImportanceClassification"]</th>
+            <th>@Localizer["From"]</th>
+            <th>@Localizer["To"]</th>
+            <th>@Localizer["Transfer Date"]</th>
+            <th>@Localizer["Reply Date"]</th>
+            <th>@Localizer["Status"]</th>
+            @* <th>@Localizer["Notes"]</th> *@
+            <th>@Localizer["Instraction"]</th>
+            @* <th>@Localizer["Actions"]</th> *@
+            <th>@Localizer["Notification"]</th>
+            <th>@Localizer["Details"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr id="row-@doc.Id">
+                <form method="post" asp-action="UpdateNote" asp-controller="Document">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@doc.Id" />
+
+                <td>@doc.TransactionNumber</td>
+                <td>@doc.DocumentTopic</td>
+                <td>@doc.Classification</td>
+                <td>@doc.ImportanceClassification</td>
+                <td>@doc.FromMinistryOrCompany</td>
+                <td>
+                        @if (doc.DocumentMinistries != null && doc.DocumentMinistries.Any())
+                        {
+                            @string.Join(", ", doc.DocumentMinistries.Select(dm => dm.MinistryName))
+                        }
+                        else
+                        {
+                        <span>-</span>
+                        }
+                </td>
+                @* <td> @doc.ToMinistryOrCompany</td> *@
+                <td>@doc.TransferDate.ToShortDateString()</td>
+                <td>@doc.ReplyDate.ToShortDateString()</td>
+
+                <!-- Status -->
+                <td>
+                    @doc.Status
+                    @* <select id="statusDisplay-@doc.Id" class="form-control" disabled>
+                            @foreach (var s in new List<string> { "منتهي", "للمتابعة", "قيد الإجراء", "توجيهات" })
+                            {
+                            <option value="@s" selected="@(doc.Status == s)">@Localizer[s]</option>
+                            }
+                    </select>
+                    <input type="hidden" name="status" id="status-@doc.Id" value="@doc.Status" /> *@
+                </td>
+
+                <!-- Notes -->
+                @* <td>
+                    <input type="text" name="notes" id="note-@doc.Id" class="form-control" value="" readonly />
+                </td> *@
+
+                <!--  -->
+                <td>
+                        @doc.Instraction
+                </td>
+
+                <!-- Actions -->
+                
+                @* <td> *@
+                @*     <button type="button" class="btn btn-sm" onclick="enableEdit(@doc.Id)">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button type="submit" class="btn btn-sm" id="saveBtn-@doc.Id" style="display:none;">
+                        <i class="bi bi-save"></i>
+                    </button>
+                </td> *@
+
+                <!-- Notification -->
+                <td>
+                    <button type="button" class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#notifyModal" data-doc-id="@doc.Id">
+                        <i class="bi bi-bell"></i> @Localizer["Notify"]
+                    </button>
+                </td>
+
+                <!-- Details -->
+                <td>
+                    <a asp-controller="Document" asp-action="Details" asp-route-id="@doc.Id" class="btn btn-sm btn-info">
+                        <i class="bi bi-eye"></i> @Localizer["View"]
+                    </a>
+                </td>
+                </form>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    function enableEdit(id) {
+        const noteInput = document.getElementById("note-" + id);
+        const statusDisplay = document.getElementById("statusDisplay-" + id);
+        const statusHidden = document.getElementById("status-" + id);
+        const saveBtn = document.getElementById("saveBtn-" + id);
+
+        noteInput.removeAttribute("readonly");
+        statusDisplay.removeAttribute("disabled");
+
+        statusHidden.value = statusDisplay.value;
+
+        statusDisplay.addEventListener('change', function () {
+            statusHidden.value = this.value;
+        });
+
+        saveBtn.style.display = "inline-block";
+    }
+</script>
+
+<!-- Notification Modal -->
+<div class="modal fade" id="notifyModal" tabindex="-1" aria-labelledby="notifyModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form method="post" asp-action="SendNotification" asp-controller="Document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="notifyModalLabel">@Localizer["Send Notification"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="DocumentId" id="docIdInput" />
+                    <div class="mb-3">
+                        <label class="form-label">@Localizer["Select Person"]</label>
+                        <select name="RecipientEmail" class="form-control" required>
+                            <option value="">-- @Localizer["Select"] --</option>
+                            <option value="user1@example.com">User 1</option>
+                            <option value="user2@example.com">User 2</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@Localizer["Message"]</label>
+                        <textarea name="Message" class="form-control" rows="3" required>@Localizer["You have a transaction to follow up."]</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">@Localizer["Send"]</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

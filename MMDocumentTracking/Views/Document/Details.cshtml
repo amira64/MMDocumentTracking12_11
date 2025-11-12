@@ -1,0 +1,201 @@
+﻿@model MMDocumentTracking.Models.Document
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["Document Details"];
+}
+
+<h2>@Localizer["Document Details"] - @Model.TransactionNumber</h2>
+
+<div class="card shadow p-4 mb-4">
+    <dl class="row">
+        <dt class="col-sm-4">@Localizer["Document Topic"]</dt>
+        <dd class="col-sm-8">@Model.DocumentTopic</dd>
+        <dt class="col-sm-4">@Localizer["Classification"]</dt>
+        <dd class="col-sm-8">@Model.Classification</dd>
+        <dt class="col-sm-4">@Localizer["Importance"]</dt>
+        <dd class="col-sm-8">@Model.ImportanceClassification</dd>
+        <dt class="col-sm-4">@Localizer["From Ministry / Company"]</dt>
+        <dd class="col-sm-8">@Model.FromMinistryOrCompany</dd>
+        <dt class="col-sm-4">@Localizer["To Ministry / Company"]</dt>
+        <dd class="col-sm-8">
+            @if (Model.DocumentMinistries != null && Model.DocumentMinistries.Any())
+            {
+                foreach (var dm in Model.DocumentMinistries)
+                {
+                    <div>@dm.MinistryName</div>
+                }
+            }
+            else
+            {
+                <span>-</span>
+            }
+        </dd>
+
+        @* <dd class="col-sm-8">@Model.ToMinistryOrCompany</dd> *@
+        <dt class="col-sm-4">@Localizer["Transfer Date"]</dt>
+        <dd class="col-sm-8">@Model.TransferDate.ToShortDateString()</dd>
+        <dt class="col-sm-4">@Localizer["Reply Date"]</dt>
+        <dd class="col-sm-8">@Model.ReplyDate.ToShortDateString()</dd>
+        <dt class="col-sm-4">@Localizer["Status"]</dt>
+        <dd class="col-sm-8">
+            <div class="input-group">
+                <select id="statusDisplay-@Model.Id" class="form-control" disabled>
+                    @foreach (var s in new List<string> { "منتهي", "للمتابعة", "قيد الإجراء", "توجيهات" })
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@Localizer[s]</option>
+                    }
+                </select>
+                <input type="hidden" name="status" id="status-@Model.Id" value="@Model.Status" />
+                <button type="button" class="btn btn-outline-secondary" onclick="enableStatusEdit(@Model.Id)">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button type="button" class="btn btn-success d-none" id="saveBtn-@Model.Id" onclick="saveStatus(@Model.Id)">
+                    <i class="bi bi-check-lg"></i>
+                </button>
+            </div>
+        </dd>
+
+        @* <dt class="col-sm-4">@Localizer["Status"]</dt>
+        <dd class="col-sm-8">@Model.Status</dd> *@
+    </dl>
+</div>
+
+<h3>@Localizer["Sent To Ministries"] (@Model.DocumentMinistries.Count)</h3>
+
+@foreach (var dm in Model.DocumentMinistries)
+{
+    <div class="card shadow p-3 mb-4">
+        <h5>@dm.MinistryName</h5>
+        <table class="table table-bordered">
+            <tr>
+                <th>@Localizer["Person"]</th>
+                <td>@dm.PersonFromMinistry</td>
+                <th>@Localizer["Status"]</th>
+                <td>@dm.Status</td>
+            </tr>
+            <tr>
+                <th>@Localizer["Transfer Date"]</th>
+                <td>@dm.TransferDate?.ToShortDateString()</td>
+                <th>@Localizer["Reply Date"]</th>
+                <td>@dm.ReplyDate?.ToShortDateString()</td>
+            </tr>
+            <tr>
+                <th>@Localizer["Entity Notes"]</th>
+                <td colspan="3">@dm.EntityNotes</td>
+            </tr>
+        </table>
+
+        <!-- Comments for this ministry -->
+        <h6>@Localizer["Notes"]</h6>
+        <ul class="list-group mb-2">
+            @if (dm.Comments != null && dm.Comments.Any())
+            {
+                @foreach (var note in dm.Comments)
+                {
+                    <li class="list-group-item">
+                        <b>@note.User?.Username ?? "Unknown User"</b> (@note.Date.ToString("g")): @note.Notes
+                    </li>
+                }
+            }
+            else
+            {
+                <li class="list-group-item text-muted">@Localizer["No notes yet."]</li>
+            }
+        </ul>
+
+        <!-- Add note form for this ministry -->
+        <form method="post" asp-action="AddNote" asp-controller="Document">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="documentId" value="@Model.Id" />
+            <input type="hidden" name="documentMinistryId" value="@dm.Id" />
+            <div class="input-group mb-2">
+                <input type="text" name="content" class="form-control" placeholder="@Localizer["Write a note..."]" required />
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> @Localizer["Add"]
+                </button>
+            </div>
+        </form>
+    </div>
+}
+
+
+<!-- Notes Section -->
+<div class="card shadow p-4">
+    <h4>@Localizer["Notes"]</h4>
+
+    <ul class="list-group mb-3">
+        @if (Model.Comments != null && Model.Comments.Any())
+        {
+            @foreach (var note in Model.Comments)
+            {
+                <li class="list-group-item">
+                    <b>@note.User?.Username "Unknown User"</b>
+                    (@note.Date.ToString("g")): @note.Notes
+                </li>
+            }
+        }
+        else
+        {
+            <li class="list-group-item text-muted">@Localizer["No notes yet."]</li>
+        }
+    </ul>
+
+
+    <!-- Add new note -->
+    <form method="post" asp-action="AddNote" asp-controller="Document">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="documentId" value="@Model.Id" />
+        <div class="input-group">
+            <input type="text" name="content" class="form-control" placeholder="@Localizer["Write a note..."]" required />
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> @Localizer["Add"]
+            </button>
+        </div>
+    </form>
+</div>
+<div class="mt-2">
+    <a asp-action="Track" asp-controller="Document" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> @Localizer["Back to List"]
+    </a>
+</div>
+
+
+<script>
+    function enableStatusEdit(docId) {
+        const select = document.getElementById(`statusDisplay-${docId}`);
+        select.disabled = false;
+
+        const saveBtn = document.getElementById(`saveBtn-${docId}`);
+        saveBtn.classList.remove('d-none');
+    }
+
+    function saveStatus(docId) {
+        const select = document.getElementById(`statusDisplay-${docId}`);
+        const status = select.value;
+
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        fetch('/Document/UpdateStatusOnly', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `__RequestVerificationToken=${token}&documentId=${docId}&status=${encodeURIComponent(status)}`
+        })
+            .then(res => {
+                if (res.ok) return res.json();
+                throw new Error("حدث خطأ أثناء حفظ الحالة");
+            })
+            .then(data => {
+                console.log(data.message); // success message
+                select.disabled = true;
+                document.getElementById(`saveBtn-${docId}`).classList.add('d-none');
+            })
+            .catch(err => {
+                alert(err.message);
+            });
+    }
+</script>
+

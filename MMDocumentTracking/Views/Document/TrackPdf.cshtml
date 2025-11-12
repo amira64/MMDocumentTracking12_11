@@ -1,0 +1,85 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    Layout = null;
+}
+
+@model List<MMDocumentTracking.Models.Document>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@Localizer["Document Report"]</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 4px;
+            text-align: center; /* Ã⁄· ﬂ· «·‰’Ê’ ›Ì «·√⁄„œ… Ê”ÿ */
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center; /* Ã⁄· «·⁄‰Ê«‰ ›Ì «·Ê”ÿ */
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>@Localizer["Document Report"]</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>@Localizer["DocumentTopic"]</th>
+                <th>@Localizer["Classification"]</th>
+                <th>@Localizer["FromMinistryOrCompanyOrDepartment"]</th>
+                <th>@Localizer["ToMinistryOrCompanyOrDepartment"]</th>
+                @* <th>@Localizer["FromPerson"]</th>
+                <th>@Localizer["ToPerson"]</th>
+                <th>@Localizer["TransferredTo"]</th> *@
+                <th>@Localizer["TransactionNumber"]</th>
+                <th>@Localizer["TransferDate"]</th>
+                <th>@Localizer["ReplyDate"]</th>
+                <th>@Localizer["Status"]</th>
+                <th>@Localizer["Instraction"]</th>
+                <th>@Localizer["Notes"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.DocumentTopic</td>
+                    <td>@doc.Classification</td>
+                    <td>@doc.FromMinistryOrCompany</td>
+                    <td>@doc.ToMinistryOrCompany</td>
+                    @* <td>@doc.FromPersonFromMinistryOrCompany</td>
+                <td>@doc.ToPersonFromMinistryOrCompany</td>
+                <td>@doc.TransferredToPerson</td> *@
+                    <td>@doc.TransactionNumber</td>
+                    <td>@doc.TransferDate.ToShortDateString()</td>
+                    <td>@doc.ReplyDate.ToShortDateString()</td>
+                    <td>@doc.Status</td>
+                    <td>@(string.IsNullOrEmpty(doc.Instraction) ? "" : doc.Instraction)</td>
+                    <td>@doc.Comments</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

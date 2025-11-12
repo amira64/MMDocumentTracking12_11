@@ -1,0 +1,64 @@
+﻿
+@model MMDocumentTracking.Models.DashboardViewModel
+@{
+    Layout = null; // لا نستخدم Layout لأن هذا للـ PDF
+}
+
+<h2 style="text-align:center; margin-bottom:20px;">نظرة عامة على المستندات</h2>
+
+<div style="text-align:center; margin-bottom:20px;">
+    @if (!string.IsNullOrEmpty(Model.ChartImageBase64))
+    {
+        <img src="@Model.ChartImageBase64"
+             style="width:600px; height:300px;" />
+    }
+    else
+    {
+        <p>لا توجد بيانات لعرض الشارت</p>
+    }
+   @*  @if (!string.IsNullOrEmpty(Model.ChartImageBase64))
+    {
+        <img src="@Model.ChartImageBase64" 
+             style="width:@(Model.ChartWidth)px; height:@(Model.ChartHeight)px;" />
+    }
+    else
+    {
+        <p>لا توجد بيانات لعرض الشارت</p>
+    } *@
+</div>
+
+@if (Model.ServiceDirectoratesCounts != null && Model.ServiceDirectoratesCounts.Any())
+{
+    <h3 style="text-align:center; margin-top:20px;">تفاصيل الوثائق حسب المديريات / الدوائر</h3>
+    <table border="1" cellspacing="0" cellpadding="5" 
+           style="width:80%; margin:auto; text-align:center; border-collapse:collapse;">
+        <thead style="background-color:#f0f0f0;">
+            <tr>
+                <th>المديرية / الإدارة</th>
+                <th>إجمالي الوثائق</th>
+                <th>مكتملة</th>
+                <th>منتهي</th>
+                <th>قيد الإنتظار</th>
+                <th>قيد الإجراء</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Labels.Count; i++)
+            {
+                var lbl = Model.Labels[i];
+                <tr>
+                    <td>@lbl</td>
+                    <td>@Model.ServiceDirectoratesCounts[lbl]</td>
+                    <td>@Model.CompletedCounts[i]</td>
+                    <td>@Model.CancelledCounts[i]</td>
+                    <td>@Model.WaitingCounts[i]</td>
+                    <td>@Model.UnderProcessingCounts[i]</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p style="text-align:center;">لا توجد بيانات للعرض</p>
+}

@@ -1,0 +1,506 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\document\\trackpdf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\document\\trackpdf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\controllers\\documentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\controllers\\documentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\document\\track.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\document\\track.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\document\\documententry.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\document\\documententry.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\migrations\\20250624094312_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\migrations\\20250624094312_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\migrations\\20250624100410_updateusertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\migrations\\20250624100410_updateusertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\migrations\\20250624100503_syncwithexistingtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\migrations\\20250624100503_syncwithexistingtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\migrations\\20250625034451_addusertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\migrations\\20250625034451_addusertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\appdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\appdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\models\\document.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\models\\document.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\models\\mmdocumenttrackingcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\models\\mmdocumenttrackingcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\home\\filtereddocuments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\home\\filtereddocuments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\resources\\sharedresources.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\resources\\sharedresources.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|c:\\users\\20114\\source\\repos\\mmdocumenttracking\\mmdocumenttracking\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C249E1CD-1544-4539-9647-6422444ED72F}|MMDocumentTracking\\MMDocumentTracking.csproj|solutionrelative:mmdocumenttracking\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TrackPdf.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\TrackPdf.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Document\\TrackPdf.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\TrackPdf.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Document\\TrackPdf.cshtml",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAjwEEAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-25T08:17:36.89Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Document.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\Document.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Models\\Document.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\Document.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Models\\Document.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA9wCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-15T04:14:02.864Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAIcAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:21:29.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAwGgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-16T04:00:13.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "20250624094312_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624094312_InitialCreate.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Migrations\\20250624094312_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624094312_InitialCreate.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Migrations\\20250624094312_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-25T03:59:02.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAuwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T04:38:26.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DocumentController.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\DocumentController.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Controllers\\DocumentController.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\DocumentController.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Controllers\\DocumentController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAA1wG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T04:39:24.782Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAAGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-15T04:05:26.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Program.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Program.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Program.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Program.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAwDwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:10:13.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Track.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\Track.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Document\\Track.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\Track.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Document\\Track.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-24T03:56:59.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DocumentEntry.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\DocumentEntry.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Document\\DocumentEntry.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Document\\DocumentEntry.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Document\\DocumentEntry.cshtml",
+              "ViewState": "AgIAACsAAAAAAAAAAAAwwEkAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-16T04:19:30.683Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20250624100503_SyncWithExistingTables.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624100503_SyncWithExistingTables.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Migrations\\20250624100503_SyncWithExistingTables.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624100503_SyncWithExistingTables.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Migrations\\20250624100503_SyncWithExistingTables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-25T03:58:55.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:15:14.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "20250625034451_AddUserTable.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250625034451_AddUserTable.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Migrations\\20250625034451_AddUserTable.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250625034451_AddUserTable.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Migrations\\20250625034451_AddUserTable.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAcwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-25T03:53:48.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAGwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-15T04:09:15.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "20250624100410_UpdateUserTable.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624100410_UpdateUserTable.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Migrations\\20250624100410_UpdateUserTable.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250624100410_UpdateUserTable.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Migrations\\20250624100410_UpdateUserTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-25T03:58:58.769Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAgwBYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:08:02.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\User.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\User.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-25T03:43:32.441Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:16:29.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Models\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Models\\DashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T08:42:35.191Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\AppDbContext.cs",
+              "RelativeToolTip": "MMDocumentTracking\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-16T07:36:29.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AppDbContextFactory.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\AppDbContextFactory.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\AppDbContextFactory.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\AppDbContextFactory.cs",
+              "RelativeToolTip": "MMDocumentTracking\\AppDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-16T08:03:33.092Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MmDocumentTrackingContext.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\MmDocumentTrackingContext.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Models\\MmDocumentTrackingContext.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Models\\MmDocumentTrackingContext.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Models\\MmDocumentTrackingContext.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAjwBcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T09:38:09.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\appsettings.json",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\appsettings.json",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\appsettings.json",
+              "RelativeToolTip": "MMDocumentTracking\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T07:16:33.63Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "FilteredDocuments.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\FilteredDocuments.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Home\\FilteredDocuments.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Home\\FilteredDocuments.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Home\\FilteredDocuments.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-18T08:18:07.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "20250617053215_AddDocumentTable.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Migrations\\20250617053215_AddDocumentTable.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T05:32:15.489Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:09:10.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "_Header.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_Header.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Shared\\_Header.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_Header.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Shared\\_Header.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:21:56.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SharedResources.cs",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Resources\\SharedResources.cs",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Resources\\SharedResources.cs",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Resources\\SharedResources.cs",
+              "RelativeToolTip": "MMDocumentTracking\\Resources\\SharedResources.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-15T08:04:25.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "MMDocumentTracking\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\20114\\source\\repos\\MMDocumentTracking\\MMDocumentTracking\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "MMDocumentTracking\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:16:31.372Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
